@@ -11,19 +11,16 @@ import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class LineControllerTest {
-    @Mock
-    private LineService lineService;
-
     private LineDTO cronosDTO;
     private LineDTO aresDTO;
 
-    @InjectMocks
+    private LineService lineService;
     private LineController lineController;
 
     @Before
@@ -34,6 +31,9 @@ public class LineControllerTest {
 
     @Test
     public void testGetAllLines() {
+        lineService = mock(LineService.class);
+        lineController = spy(new LineController(lineService));
+
         List<LineDTO> lineDTOs = new ArrayList<>();
         lineDTOs.add(cronosDTO);
         lineDTOs.add(aresDTO);

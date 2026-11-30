@@ -11,25 +11,25 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.MockitoJUnitRunner;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class CategoryServiceTest {
-    @Mock
-    private CategoryRepository categoryRepository;
-
     private final Integer lineId = 1;
     private CategoryEntity cronosOldEntity;
     private CategoryEntity cronosLEntity;
     private CategoryEntity cronosNGEntity;
-
-    @InjectMocks
+    private CategoryRepository categoryRepository;
     private CategoryService categoryService;
+
 
     @Before
     public void setUp(){
+        categoryRepository = mock(CategoryRepository.class);
+        categoryService = spy(new CategoryService(categoryRepository));
+
         LineEntity cronosEntity = new LineEntity(lineId, "Cronos");
 
         cronosOldEntity = new CategoryEntity(1, "Cronos Old", cronosEntity);

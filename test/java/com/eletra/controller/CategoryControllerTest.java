@@ -11,25 +11,25 @@ import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class CategoryControllerTest {
-    @Mock
-    private CategoryService categoryService;
-
     private final Integer lineId = 1;
     private CategoryDTO cronosOld;
     private CategoryDTO cronosL;
     private CategoryDTO cronosNG;
 
-    @InjectMocks
+    private CategoryService categoryService;
     private CategoryController categoryController;
 
     @Before
     public void setUp() {
+        categoryService = mock(CategoryService.class);
+        categoryController = spy(new CategoryController(categoryService));
+
         cronosOld = new CategoryDTO(1, "Cronos Old", lineId);
         cronosL = new CategoryDTO(2, "Cronos L", lineId);
         cronosNG = new CategoryDTO(3, "Cronos NG", lineId);
