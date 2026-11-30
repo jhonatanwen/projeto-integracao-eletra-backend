@@ -4,32 +4,28 @@ import com.eletra.dto.ModelDTO;
 import com.eletra.service.ModelService;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class ModelControllerTest {
-    @Mock
-    private ModelService modelService;
-
     private final Integer categoryId = 1;
     private ModelDTO cronos6001ADTO;
     private ModelDTO cronos6003DTO;
     private ModelDTO cronos7023DTO;
 
-    @InjectMocks
+    private ModelService modelService;
     private ModelController modelController;
 
     @Before
     public void setUp() {
+        modelService = mock(ModelService.class);
+        modelController = spy( new ModelController(modelService));
+
         cronos6001ADTO = new ModelDTO(1, "Cronos 6001-A", categoryId);
         cronos6003DTO = new ModelDTO(2, "Cronos 6003", categoryId);
         cronos7023DTO = new ModelDTO(3, "Cronos 7023", categoryId);

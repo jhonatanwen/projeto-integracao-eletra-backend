@@ -7,30 +7,26 @@ import com.eletra.model.ModelEntity;
 import com.eletra.repository.ModelRepository;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class ModelServiceTest {
-    @Mock
-    private ModelRepository modelRepository;
-
     private final Integer categoryId = 1;
     private ModelEntity cronos6001AEntity;
     private ModelEntity cronos6003Entity;
     private ModelEntity cronos7023Entity;
 
-    @InjectMocks
+    private ModelRepository modelRepository;
     private ModelService modelService;
 
     @Before
     public void setUp(){
+        modelRepository = mock(ModelRepository.class);
+        modelService = spy(new ModelService(modelRepository));
+
         LineEntity cronosEntity = new LineEntity(1, "Cronos");
 
         CategoryEntity cronosOldEntity = new CategoryEntity(categoryId, "Cronos Old", cronosEntity);

@@ -4,30 +4,25 @@ import com.eletra.dto.LineDTO;
 import com.eletra.service.LineService;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import static org.junit.Assert.*;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class LineControllerTest {
-    @Mock
-    private LineService lineService;
-
     private LineDTO cronosDTO;
     private LineDTO aresDTO;
 
-    @InjectMocks
+    private LineService lineService;
     private LineController lineController;
 
     @Before
     public void setUp() {
+        lineService = mock(LineService.class);
+        lineController = spy(new LineController(lineService));
         cronosDTO = new LineDTO(1, "Cronos");
         aresDTO = new LineDTO(2, "Ares");
     }

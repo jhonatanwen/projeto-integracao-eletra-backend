@@ -5,28 +5,24 @@ import com.eletra.model.LineEntity;
 import com.eletra.repository.LineRepository;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnitRunner;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
+
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(MockitoJUnitRunner.class)
 public class LineServiceTest {
-    @Mock
-    private LineRepository lineRepository;
-
     private LineEntity cronosEntity;
     private LineEntity aresEntity;
 
-    @InjectMocks
+    private LineRepository lineRepository;
     private LineService lineService;
 
     @Before
     public void setUp() {
+        lineRepository = mock(LineRepository.class);
+        lineService = spy(new LineService(lineRepository));
+
         cronosEntity = new LineEntity(1, "Cronos");
 
         aresEntity = new LineEntity(2, "Ares");
