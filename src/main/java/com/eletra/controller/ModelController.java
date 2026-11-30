@@ -4,6 +4,7 @@ import com.eletra.dto.ModelDTO;
 import com.eletra.service.ModelService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,8 +16,11 @@ import java.util.List;
 @RequestMapping("api/models")
 @Tag(name = "Models", description = "Endpoint de modelos dos medidores")
 public class ModelController {
-    private final ModelService modelService;
+    protected ModelService modelService;
 
+    public ModelController() {}
+
+    @Autowired
     public ModelController(ModelService modelService) { this.modelService = modelService; }
 
     @GetMapping("/categories/{categoryId}")

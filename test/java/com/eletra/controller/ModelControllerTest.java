@@ -24,7 +24,8 @@ public class ModelControllerTest {
     @Before
     public void setUp() {
         modelService = mock(ModelService.class);
-        modelController = spy( new ModelController(modelService));
+        modelController = spy(ModelController.class);
+        modelController.modelService = modelService;
 
         cronos6001ADTO = new ModelDTO(1, "Cronos 6001-A", categoryId);
         cronos6003DTO = new ModelDTO(2, "Cronos 6003", categoryId);

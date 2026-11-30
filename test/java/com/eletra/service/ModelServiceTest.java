@@ -25,7 +25,8 @@ public class ModelServiceTest {
     @Before
     public void setUp(){
         modelRepository = mock(ModelRepository.class);
-        modelService = spy(new ModelService(modelRepository));
+        modelService = spy(ModelService.class);
+        modelService.modelRepository = modelRepository;
 
         LineEntity cronosEntity = new LineEntity(1, "Cronos");
 

@@ -3,14 +3,18 @@ package com.eletra.service;
 import com.eletra.dto.LineDTO;
 import com.eletra.model.LineEntity;
 import com.eletra.repository.LineRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Service
 public class LineService {
-    private final LineRepository lineRepository;
+    protected LineRepository lineRepository;
 
+    public LineService() {}
+
+    @Autowired
     public LineService(LineRepository lineRepository) {
         this.lineRepository = lineRepository;
     }

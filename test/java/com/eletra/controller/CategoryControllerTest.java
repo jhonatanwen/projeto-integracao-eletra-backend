@@ -24,7 +24,8 @@ public class CategoryControllerTest {
     @Before
     public void setUp() {
         categoryService = mock(CategoryService.class);
-        categoryController = spy(new CategoryController(categoryService));
+        categoryController = spy(CategoryController.class);
+        categoryController.categoryService = categoryService;
 
         cronosOld = new CategoryDTO(1, "Cronos Old", lineId);
         cronosL = new CategoryDTO(2, "Cronos L", lineId);

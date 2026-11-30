@@ -24,7 +24,8 @@ public class CategoryServiceTest {
     @Before
     public void setUp(){
         categoryRepository = mock(CategoryRepository.class);
-        categoryService = spy(new CategoryService(categoryRepository));
+        categoryService = spy(CategoryService.class);
+        categoryService.categoryRepository = categoryRepository;
 
         LineEntity cronosEntity = new LineEntity(lineId, "Cronos");
 

@@ -22,16 +22,15 @@ public class LineControllerTest {
     @Before
     public void setUp() {
         lineService = mock(LineService.class);
-        lineController = spy(new LineController(lineService));
+        lineController = spy(LineController.class);
+        lineController.lineService = lineService;
+
         cronosDTO = new LineDTO(1, "Cronos");
         aresDTO = new LineDTO(2, "Ares");
     }
 
     @Test
     public void testGetAllLines() {
-        lineService = mock(LineService.class);
-        lineController = spy(new LineController(lineService));
-
         List<LineDTO> lineDTOs = new ArrayList<>();
         lineDTOs.add(cronosDTO);
         lineDTOs.add(aresDTO);
